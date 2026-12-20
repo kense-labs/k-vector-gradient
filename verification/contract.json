@@ -1,0 +1,8 @@
+{
+  "scope": "纯 K 线性渐变色标采样器，支持 Pad/Reflect/Repeat 三种扩展模式与定点线性插值，拒绝非法色标与扩展模式。",
+  "domain": "扩展模式(0..3)、采样位置(-500..1500)与色标值共 24 组渐变采样验证。",
+  "mutant": [
+    "    if req.spread < 0 || req.spread > 2 {",
+    "    if req.spread < 0 || req.spread > 3 {"
+  ]
+}
