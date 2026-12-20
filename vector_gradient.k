@@ -1,7 +1,7 @@
 namespace vector_gradient;
 
 import std;
-import .internal.core;
+import .internal.vector_gradient_core;
 
 struct GradientSpec {
     c0:      i64 = 0,
@@ -31,7 +31,7 @@ fn sample_color(req: GradientSpec&) -> GradientSample {
     if req.spread < 0 || req.spread > 2 {
         return GradientSample { ok: false, rc: 2, .. };
     }
-    let ft = core::fold_t(req.t_milli, req.spread);
+    let ft = vector_gradient_core::fold_t(req.t_milli, req.spread);
     let col = req.c0 + ((req.c1 - req.c0) * ft) / 1000;
     return GradientSample { ok: true, rc: 0, folded_t: ft, color: col };
 }

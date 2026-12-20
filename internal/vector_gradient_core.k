@@ -1,4 +1,4 @@
-namespace core;
+namespace vector_gradient_core;
 
 import std;
 
