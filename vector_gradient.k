@@ -17,14 +17,14 @@ struct GradientSample {
     color:    i64  = 0,
 }
 
-fn gradient_diagnostic(rc: i64) -> const u8[:] {
+inline fn gradient_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_stop_color"; }
     if rc == 2 { return "invalid_spread_mode"; }
     return "unknown_error";
 }
 
-fn sample_color(req: GradientSpec&) -> GradientSample {
+inline fn sample_color(req: GradientSpec&) -> GradientSample {
     if req.c0 < 0 || req.c0 > 255 || req.c1 < 0 || req.c1 > 255 {
         return GradientSample { ok: false, rc: 1, .. };
     }

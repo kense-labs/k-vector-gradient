@@ -2,7 +2,7 @@ namespace vector_gradient_core;
 
 import std;
 
-fn fold_t(t: i64, spread: i64) -> i64 {
+inline fn fold_t(t: i64, spread: i64) -> i64 {
     if spread == 0 {
         if t < 0 { return 0; }
         if t > 1000 { return 1000; }
